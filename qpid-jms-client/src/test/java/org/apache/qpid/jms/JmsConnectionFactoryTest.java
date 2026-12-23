@@ -31,6 +31,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.fail;
 
 import java.net.URI;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.concurrent.TimeUnit;
@@ -769,12 +770,7 @@ public class JmsConnectionFactoryTest extends QpidJmsTestCase {
         byte[] bytes1 = serialize(cf1);
         byte[] bytes2 = serialize(cf2);
 
-        try {
-            assertArrayEquals(bytes1, bytes2);
-            fail("Expected arrays to differ");
-        } catch (AssertionError ae) {
-            // Expected, pass
-        }
+        assertFalse(Arrays.equals(bytes1, bytes2), "Expected arrays to differ");
     }
 
     /**

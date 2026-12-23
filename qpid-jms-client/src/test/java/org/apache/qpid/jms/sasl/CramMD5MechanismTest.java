@@ -123,6 +123,7 @@ public class CramMD5MechanismTest {
         assertTrue(mech.isEnabledByDefault(), "Should be enabled by default");
     }
 
+    @Test
     public void testIncompleteExchange() throws Exception {
         Mechanism mechanism = new CramMD5Mechanism();
 

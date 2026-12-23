@@ -18,6 +18,7 @@ package org.apache.qpid.jms.provider;
 
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertSame;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.Collections;
@@ -30,9 +31,7 @@ public class WrappedAsyncResultTest {
 
     @Test
     public void testCreateWithNull() {
-        try {
-            new WrappedAsyncResult(null) {};
-        } catch (IllegalArgumentException iae) {}
+        assertThrows(IllegalArgumentException.class, () -> new WrappedAsyncResult(null) {});
     }
 
     @Test

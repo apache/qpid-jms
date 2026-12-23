@@ -27,6 +27,7 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.fail;
 
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -230,11 +231,6 @@ public class JmsTemporaryTopicTest extends QpidJmsTestCase {
         byte[] bytes1 = serialize(topic1);
         byte[] bytes2 = serialize(topic2);
 
-        try {
-            assertArrayEquals(bytes1, bytes2);
-            fail("Expected arrays to differ");
-        } catch (AssertionError ae) {
-            // Expected, pass
-        }
+        assertFalse(Arrays.equals(bytes1, bytes2), "Expected arrays to differ");
     }
 }
